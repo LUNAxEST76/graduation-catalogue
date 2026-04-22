@@ -1,1 +1,128 @@
 @import "tailwindcss";
+@import "./fonts.css";
+
+/* ═══════════════════════════════════════════════════════════════════
+   TAILWIND 4 THEME
+   Tokens declared here become utility classes automatically:
+   --color-*  → bg-*, text-*, border-*
+   --font-*   → font-*
+   --radius-* → rounded-*
+   --text-*   → text-* (font-size)
+═══════════════════════════════════════════════════════════════════ */
+@theme {
+  /* Surfaces */
+  --color-bg-outer: #000000;
+  --color-card-top: #1F1A24;
+  --color-card-mid: #2A1F30;
+
+  /* Accent */
+  --color-saffron: #EBA668;
+  --color-gold: #F4C989;
+
+  /* Text */
+  --color-cream: #F5EBD9;
+  --color-cream-primary: rgba(245, 235, 217, 0.92);
+  --color-cream-dim: rgba(245, 235, 217, 0.58);
+  --color-cream-tertiary: rgba(245, 235, 217, 0.40);
+
+  /* Fonts */
+  --font-display: "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+
+  /* Radius */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 24px;
+  --radius-pill: 999px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   RAW CSS VARIABLES (for direct use in component CSS)
+═══════════════════════════════════════════════════════════════════ */
+:root {
+  /* Aliases */
+  --bg-outer: #000000;
+  --card-bg-top: #1F1A24;
+  --card-bg-mid: #2A1F30;
+  --glow-saffron: #EBA668;
+  --glow-gold: #F4C989;
+  --accent-saffron: #EBA668;
+
+  /* Text */
+  --text-rgb: 245, 235, 217;
+  --text-cream: #F5EBD9;
+  --text-primary: rgba(245, 235, 217, 0.92);
+  --text-dim: rgba(245, 235, 217, 0.58);
+  --text-tertiary: rgba(245, 235, 217, 0.40);
+
+  /* Iridescent 4-stop (future use) */
+  --iridescent-gradient: linear-gradient(
+    120deg,
+    #E8A5B2 0%,
+    #E8B872 35%,
+    #88B5A8 70%,
+    #A098B8 100%
+  );
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --duration-fast: 150ms;
+  --duration-default: 300ms;
+  --duration-slow: 600ms;
+  --duration-ambient: 30s;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   BASE RESET
+═══════════════════════════════════════════════════════════════════ */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--bg-outer);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  line-height: 1.65;
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::selection {
+  background: var(--accent-saffron);
+  color: var(--card-bg-top);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent-saffron);
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   REDUCED MOTION
+═══════════════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
