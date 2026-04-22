@@ -11,7 +11,67 @@ import '../styles/global.css';
 		<meta name="generator" content={Astro.generator} />
 		<title>Where Sounds Breathe · Graduation Catalogue</title>
 	</head>
-	<body>
-		<h1>Astro</h1>
+	<body class="bg-bg-outer">
+		<main
+			class="relative mx-auto h-screen w-[90vw] max-w-[1600px] overflow-hidden rounded-[24px]"
+			style="background: linear-gradient(180deg, var(--card-bg-top) 0%, var(--card-bg-mid) 100%);"
+		>
+			{/* Bottom glow · absolute, behind content */}
+			<div
+				aria-hidden="true"
+				class="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-1/2"
+				style="background: radial-gradient(ellipse 75% 100% at 50% 100%, rgba(235, 166, 104, 0.55) 0%, rgba(235, 166, 104, 0.22) 38%, rgba(235, 166, 104, 0) 78%); filter: blur(28px);"
+			>
+			</div>
+
+			{/* Content · z-10 over glow */}
+			<div class="relative z-10 flex h-full flex-col px-[60px] py-[40px]">
+				{/* Top · nav pill placeholder */}
+				<header class="flex justify-center">
+					<div
+						class="h-[48px] w-[460px] rounded-[999px] border border-white/10 bg-white/[0.04]"
+						aria-label="nav pill placeholder"
+					>
+					</div>
+				</header>
+
+				{/* Center · text placeholder */}
+				<section class="flex flex-1 flex-col items-center justify-center gap-6 text-center">
+					<div class="flex items-center gap-2 text-[12px] uppercase tracking-[0.2em] text-cream-tertiary">
+						<span class="inline-block h-1.5 w-1.5 rounded-full bg-saffron"></span>
+						<span>Chapter 01</span>
+					</div>
+
+					<h1
+						class="font-display text-cream leading-none tracking-[-0.02em]"
+						style="font-size: clamp(4rem, 10vw, 9rem); font-weight: 300;"
+					>
+						Where Sounds Breathe
+					</h1>
+
+					<p class="max-w-[560px] text-[18px] text-cream-dim">
+						Environmental sound design in public space — a graduation catalogue.
+					</p>
+
+					<div class="text-[13px] font-medium uppercase tracking-[0.15em] text-cream-tertiary">
+						Kim Jaewon · 2026
+					</div>
+				</section>
+
+				{/* Bottom · sphere placeholder + CTA placeholder */}
+				<footer class="flex flex-col items-center gap-8">
+					<div
+						class="h-[320px] w-[320px] rounded-full border border-saffron/30 bg-saffron/[0.03]"
+						aria-label="particle sphere placeholder"
+					>
+					</div>
+					<div
+						class="h-[52px] w-[260px] rounded-[999px] border border-saffron bg-saffron/20"
+						aria-label="CTA button placeholder"
+					>
+					</div>
+				</footer>
+			</div>
+		</main>
 	</body>
 </html>
